@@ -1,22 +1,25 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { DEFAULT_THEME } from './config.js';
 
+// Lets the city switch hand off its transition to the next page.
+if (typeof window !== 'undefined') window.__BPE_APP = true;
+
 const L = (name) => lazy(() => import(`./pages/${name}.jsx`));
 
 // Each route has a red and a gold version. For Las Vegas, "red" is burgundy and ivory
 // and "gold" is champagne and ivory, per the Las Vegas intake form.
 const PAGES = {
-  '/': { page: 'Calgary', title: 'Photo booth rentals in Calgary', desc: 'Premium, fully customizable photo booth, glam booth and 360 video booth experiences for corporate events, brand activations and weddings in Calgary and the Rockies.' },
-  '/experiences': { page: 'CalgaryExp', title: 'Photo booth experiences and packages in Calgary', desc: 'Digital and printing photo booths, DigiBooth, 360 Video Booth, Glam Booth and AI Photo Booth packages in Calgary, with a guide to choosing your booth.' },
-  '/event-types': { page: 'CalgaryEvents', title: 'Corporate, wedding and party photo booths in Calgary', desc: 'Photo booth experiences for corporate events, brand activations, weddings and celebrations across Calgary and surrounding areas.' },
-  '/additional-services': { page: 'CalgaryServices', title: 'DJ, photography, videography and Luxe Event Rentals in Calgary', desc: 'Calgary DJ services, event photography, event videography and luxury event rentals, including audio guestbooks, lounge sets, neon signs and custom backdrops.' },
-  '/backdrops': { page: 'CalgaryBackdrops', title: 'Photo booth backdrops in Calgary', desc: 'Premium fabric and sequin photo booth backdrops, plus custom and branded backdrops for events in Calgary.' },
+  '/': { page: 'Calgary', title: 'Photo Booth Rentals in Calgary', desc: 'Premium, fully customizable photo booth, glam booth and 360 video booth experiences for corporate events, brand activations and weddings in Calgary and the Rockies.' },
+  '/experiences': { page: 'CalgaryExp', title: 'Photo Booth Experiences and Packages in Calgary', desc: 'Digital and printing photo booths, DigiBooth, 360 Video Booth, Glam Booth and AI Photo Booth packages in Calgary, with a guide to choosing your booth.' },
+  '/event-types': { page: 'CalgaryEvents', title: 'Corporate, Wedding and Party Photo Booths in Calgary', desc: 'Photo booth experiences for corporate events, brand activations, weddings and celebrations across Calgary and surrounding areas.' },
+  '/additional-services': { page: 'CalgaryServices', title: 'DJ, Photography, Videography and Luxe Event Rentals in Calgary', desc: 'Calgary DJ services, event photography, event videography and luxury event rentals, including audio guestbooks, lounge sets, neon signs and custom backdrops.' },
+  '/backdrops': { page: 'CalgaryBackdrops', title: 'Photo Booth Backdrops in Calgary', desc: 'Premium fabric and sequin photo booth backdrops, plus custom and branded backdrops for events in Calgary.' },
   '/about': { page: 'CalgaryAbout', title: 'About Big Picture Events, Calgary', desc: "Since 2018, Calgary's trusted choice for photobooth experiences and luxury event rentals." },
-  '/blog': { page: 'CalgaryBlog', title: 'FAQ and blog', desc: 'Answers to common photo booth questions and ideas for your next event in Calgary.' },
-  '/las-vegas': { page: 'LasVegas', title: 'Photo booth rental in Las Vegas', desc: 'Locally owned and veteran-owned photo booth rentals in Las Vegas: digital, instant print, glam and 360 video booths for conventions, trade shows, corporate events and weddings.' },
-  '/las-vegas/experiences': { page: 'LasVegasExp', title: 'Photo booth experiences in Las Vegas', desc: 'Digital photo booths, instant print photo booths, Glam Booths, 360 Video Booths and custom-branded experiences in Las Vegas.' },
-  '/las-vegas/event-types': { page: 'LasVegasEvents', title: 'Convention, trade show and wedding photo booths in Las Vegas', desc: 'Photo booth experiences for corporate events, conventions, trade shows, brand activations, weddings and private celebrations in Las Vegas.' },
-  '/las-vegas/blog': { page: 'LasVegasBlog', title: 'Las Vegas FAQ and blog', desc: 'Answers to common questions and ideas for photo booths at your Las Vegas event.' },
+  '/blog': { page: 'CalgaryBlog', title: 'FAQ and Blog', desc: 'Answers to common photo booth questions and ideas for your next event in Calgary.' },
+  '/las-vegas': { page: 'LasVegas', title: 'Photo Booth Rental in Las Vegas', desc: 'Locally owned and veteran-owned photo booth rentals in Las Vegas: digital, instant print, glam and 360 video booths for conventions, trade shows, corporate events and weddings.' },
+  '/las-vegas/experiences': { page: 'LasVegasExp', title: 'Photo Booth Experiences in Las Vegas', desc: 'Digital photo booths, instant print photo booths, Glam Booths, 360 Video Booths and custom-branded experiences in Las Vegas.' },
+  '/las-vegas/event-types': { page: 'LasVegasEvents', title: 'Convention, Trade Show and Wedding Photo Booths in Las Vegas', desc: 'Photo booth experiences for corporate events, conventions, trade shows, brand activations, weddings and private celebrations in Las Vegas.' },
+  '/las-vegas/blog': { page: 'LasVegasBlog', title: 'Las Vegas FAQ and Blog', desc: 'Answers to common questions and ideas for photo booths at your Las Vegas event.' },
 };
 const COMPONENTS = {};
 for (const k of Object.keys(PAGES)) {
@@ -51,6 +54,11 @@ function setMeta(name, content) {
   m.setAttribute('content', content);
 }
 
+// While a city switch is loading the next page, keep the screen in that city's colour.
+function swapBg() {
+  try { return sessionStorage.getItem('bpeSwap') || '#160306'; } catch (e) { return '#160306'; }
+}
+
 export default function App() {
   const [route, setRoute] = useState(() => parse('/'));
   const theme = themeFromUrl();
@@ -80,7 +88,7 @@ export default function App() {
 
   const Page = COMPONENTS[PAGES[route.path].page + (theme === 'gold' ? 'Gold' : 'Red')];
   return (
-    <Suspense fallback={<div style={{ minHeight: '100vh', background: '#160306' }} />}>
+    <Suspense fallback={<div style={{ position: 'fixed', inset: 0, background: swapBg() }} />}>
       <Page key={route.path + theme} />
     </Suspense>
   );

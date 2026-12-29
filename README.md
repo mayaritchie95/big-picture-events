@@ -56,7 +56,9 @@ Checked against WCAG 2.1 AA with axe-core on all 22 page versions (no violations
 
 - Skip to content link, one main landmark, logical heading order
 - Visible focus rings on every interactive element; the Experiences dropdown opens on keyboard focus
-- Pause motion buttons on the ticker, logo strip and branded-print wall (WCAG 2.2.2); all motion stops for visitors who turn on reduced motion
+- One accessibility button in the bottom-left corner pauses all motion on the page (WCAG 2.2.2). The choice is remembered while the visitor browses, and all motion stops for visitors who turn on reduced motion
+- The switch between Calgary and Las Vegas plays a short branded transition in the next city's colours. It is skipped when motion is paused or reduced
+- The footer carries the full site links, both locations, service areas, contact details and social links for search engines
 - Labelled form fields with required fields marked; descriptive alt text; 44 px minimum touch targets
 
 Re-test after connecting CheckCherry, since embedded forms bring their own markup.
