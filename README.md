@@ -18,14 +18,22 @@ Then open the address Vite prints (usually http://localhost:5173).
 | Address | Page |
 | --- | --- |
 | `#/` | Calgary homepage |
+| `#/experiences` | Calgary photo booth packages, booth comparison, branding options |
+| `#/event-types` | Calgary event types |
+| `#/additional-services` | DJ, photography, videography, Luxe Event Rentals and the services contact form |
+| `#/backdrops` | Backdrops (also in the Experiences dropdown) |
+| `#/about` | About |
+| `#/blog` | FAQ and blog, with the full FAQ |
 | `#/las-vegas` | Las Vegas homepage |
-| `#/blog` | Blog |
+| `#/las-vegas/experiences` | Las Vegas experiences, packages and pricing |
+| `#/las-vegas/event-types` | Las Vegas event types |
+| `#/las-vegas/blog` | Las Vegas FAQ and blog |
 
-Routes use `#/` so the site works on GitHub Pages without server setup. Links such as `#quote` still jump within the current page.
+Routes use `#/` so the site works on GitHub Pages without server setup. `#/experiences#choose` opens a page at a section. Links such as `#quote` still jump within the current page.
 
 ## Colour direction
 
-The default is set in `src/config.js` (`'red'` or `'gold'`). For review, add `?theme=gold` or `?theme=red` to the address, for example `index.html?theme=gold#/las-vegas`.
+The default is set in `src/config.js` (`'red'` or `'gold'`). On the Las Vegas pages, red is burgundy and ivory and gold is champagne and ivory, as the Las Vegas intake form asked. For review, add `?theme=gold` or `?theme=red` to the address, for example `index.html?theme=gold#/las-vegas`.
 
 ## Put it on GitHub Pages
 
@@ -42,12 +50,28 @@ The build uses relative paths, so it also works from a subfolder or any static h
 - `src/styles/`: each page's CSS, injected while that page is shown
 - `public/assets/`: photos, logos and fonts (League Gothic and Hanken Grotesk, both SIL Open Font License)
 
+## Accessibility
+
+Checked against WCAG 2.1 AA with axe-core on all 22 page versions (no violations), plus a contrast scan of every text element, keyboard testing and widths from 320 to 1920 px.
+
+- Skip to content link, one main landmark, logical heading order
+- Visible focus rings on every interactive element; the Experiences dropdown opens on keyboard focus
+- Pause motion buttons on the ticker, logo strip and branded-print wall (WCAG 2.2.2); all motion stops for visitors who turn on reduced motion
+- Labelled form fields with required fields marked; descriptive alt text; 44 px minimum touch targets
+
+Re-test after connecting CheckCherry, since embedded forms bring their own markup.
+
 ## Still to connect before launch
 
-- **CheckCherry:** the quote form at the bottom of each page is a stand-in. Replace it with the CheckCherry embed, with Calgary and Las Vegas pointing to their own accounts.
-- **Las Vegas contact:** the phone shows `[LAS VEGAS PHONE]` and the email is Calgary's.
-- **Social links:** the Instagram and Pinterest buttons and the footer Instagram link point to `#follow`/`#top`. Add the real profile URLs, or swap the grids for live feed embeds.
-- **Mobile menu:** the menu button is styled but does not open a menu yet.
-- **Blog:** the posts are suggested titles linked to `#top`. Connect them to real articles or a CMS.
-- **Las Vegas content:** the client logos and the hero crowd photo are from Calgary events.
-- **SEO:** add per-page meta descriptions, local business schema, a sitemap and analytics, as listed in the intake form.
+These need information or accounts from Big Picture Events:
+
+- **CheckCherry:** the quote forms are stand-ins. Replace them with the CheckCherry embed, with Calgary and Las Vegas pointing to their own accounts, and track submissions as conversions.
+- **Additional services form:** connect it to the business email (for example with Formspree, EmailJS or a small serverless function).
+- **Pricing:** no package prices were provided. Las Vegas shows a placeholder in its packages and pricing section.
+- **Las Vegas email:** the Las Vegas pages show the Calgary email; add a Las Vegas address if there is one. The Las Vegas phone (323-485-3707) is in place.
+- **Las Vegas media:** the client logos, hero crowd and event photos are from Calgary events.
+- **Video:** the "See it in action" sections are ready for a 360 booth reel; add the video file.
+- **Social:** Instagram (@bigpictureeventsinc), Facebook and LinkedIn are linked in the footer and in the business schema. The Instagram grid shows sample photos; swap it for a live feed embed if wanted. No Pinterest account was found, so the Pinterest tab is a static board with no follow button; add one if an account exists. Confirm whether Las Vegas has its own Instagram.
+- **Blog:** each post opens a short draft article written only from details in the intake form and content notes. Review and expand them, or connect a CMS.
+- **Analytics and Search Console:** add the Google Analytics tag to `index.html` and verify the domain.
+- **SEO hosting:** page titles, descriptions and local business schema are included. For best rankings, host with server-side routes (for example on Netlify or Vercel, swapping hash routes for real paths) and add a sitemap.
